@@ -3,8 +3,10 @@
 Discount Management System (DMS)
 Live Demo: https://discount-management-system.onrender.com
 An enterprise-grade Discount Management System (DMS) built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, and Motion. Designed to centralize promotional rule governance, coupon lifecycle management, executive approvals, role-based access control (RBAC), real-time POS checkout evaluation, and financial analytics.
+
 🌐 Live Deployment
 Production URL: https://discount-management-system.onrender.com
+
 ✨ Key Features
 7-Guard Discount Calculation Engine: Evaluates every coupon and cart basket sequentially through strict validation checks with transparent step-by-step pass/fail diagnostics.
 7 Standardized Discount Categories: Full support for Seasonal, Quantity, Clearance, Cash, Rebate, Trade/Functional, and Special Offer rules (percentage or flat-amount with optional max discount caps).
@@ -14,6 +16,8 @@ Approval Queue & Rules Governance: Marketing and Sales staff proposals enter a p
 System Clock / Date Simulator: Built-in simulated date controller (YYYY-MM-DD) to test premature, active, and expired promotional campaign windows on demand.
 Reports & Financial Analytics: Real-time KPIs (gross sales, total discounts granted, net revenue, category breakdown), transaction ledger, and one-click CSV export.
 Interactive 3D UI & Responsive Navigation: Smooth page transitions, 3D tilt cards with specular glare, floating 3D promo badge, desktop gliding nav indicator, and mobile slide-over + bottom navigation bar.
+
+
 🛡️ 7-Guard Validation Sequence
 Every checkout evaluation in lib/discount-engine.ts runs through the following deterministic checks:
 Coupon Code Presence — Proceeds at full price if no coupon code is entered.
@@ -23,15 +27,18 @@ Usage Quota Limit — Rejects coupons that have reached their maximum redemption
 Campaign Validity & Approval Check — Confirms the linked rule is approved, active, and within [validFrom, validTo] against the simulated system clock.
 Minimum Order Value Requirement — Ensures cart subtotal meets the rule's minimum spend threshold.
 Minimum Quantity & Category Eligibility — Checks minimum item count and eligible product category totals, then applies any maxDiscountCap ceiling.
+
 🔐 Role-Based Access Control (RBAC)
-Module	Customer	Sales Staff	Marketing Team	Accountant	Business Manager	Administrator
-Offers & Coupons	✅	✅	✅	✅	✅	✅
-Checkout & POS Terminal	✅	✅	❌	❌	✅	✅
-Discount Rules Governance	❌	✅	✅	❌	✅	✅
-Coupon Code Management	❌	❌	✅	❌	✅	✅
-Proposal Approval Queue	❌	❌	❌	❌	✅	✅
-Reports & Financial Analytics	❌	✅	✅	✅	✅	✅
-Access & User Directory	❌	❌	❌	❌	❌	✅
+Module	                     Customer 	Sales Staff	Marketing Team	Accountant	Business Manager	Administrator
+Offers & Coupons	            ✅	         ✅	             ✅	         ✅	          ✅	             ✅
+Checkout & POS Terminal	      ✅	         ✅	             ❌	         ❌	          ✅	             ✅
+Discount Rules Governance	    ❌	         ✅	             ✅	         ❌	          ✅	             ✅
+Coupon Code Management	      ❌	         ❌	             ✅	         ❌	          ✅	             ✅
+Proposal Approval Queue	      ❌	         ❌	             ❌	         ❌	          ✅	             ✅
+Reports & Financial Analytics	❌	         ✅	             ✅	         ✅	          ✅	             ✅
+Access & User Directory	      ❌	         ❌	             ❌	         ❌	          ❌	             ✅
+
+
 🎟️ Built-in Demo Coupons
 Coupon Code	Category	Benefit	Guard Test Case
 FESTIVAL20	Seasonal	20% off Electronics (Min ₹5,000, Cap ₹4,000)	Active default campaign
@@ -50,6 +57,7 @@ Language: TypeScript 5
 UI & Styling: React 19, Tailwind CSS v4, lucide-react
 Animations & 3D Effects: Motion (motion/react), custom Tilt3DCard & Floating3DBadge
 Persistence: Client-side state hydrated cleanly into localStorage with instant demo data reset
+
 📁 Project Structure
 Text
 ├── app/
@@ -85,6 +93,8 @@ Text
 ├── .env.example                    # Example environment variable template
 ├── next.config.ts                  # Next.js configuration (isolated build dir)
 └── package.json                    # Scripts and dependencies
+
+
 🚀 Getting Started (Local Development)
 Prerequisites
 Node.js 18+ (recommended 20+)
