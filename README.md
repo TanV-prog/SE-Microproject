@@ -1,7 +1,7 @@
 # SE-Microproject
 # Discount Management System (DMS)
 
-**Live Demo:** [https://discount-management-system.onrender.com](https://discount-management-system.onrender.com)
+**Live Demo:** [https://discount-management-system.onrender.com](https://discount-management-system-2.onrender.com)
 
 An enterprise-grade **Discount Management System (DMS)** built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Motion**. Designed to centralize promotional rule governance, coupon lifecycle management, executive approvals, role-based access control (RBAC), real-time POS checkout evaluation, and financial analytics.
 
